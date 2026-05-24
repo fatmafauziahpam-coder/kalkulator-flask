@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Kalkulator Canggih</title>
+
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- JAM -->
+    <div id="jam"></div>
+
+    <!-- DARK MODE -->
+    <button
+    type="button"
+    onclick="gantiMode()">
+
+    Dark Mode
+
+    </button>
+
+    <h1>Kalkulator Canggih</h1>
+
+    <!-- ========================= -->
+    <!-- ARITMATIKA -->
+    <!-- ========================= -->
+
+    <form
+    method="POST"
+    onsubmit="return validasi()">
+
+        <input
+        type="hidden"
+        name="kategori"
+        value="aritmatika">
+
+        <h2>Aritmatika</h2>
+
+        <input
+        id="angka1"
+        name="angka1"
+        type="number"
+        step="any"
+        placeholder="Angka pertama">
+
+        <input
+        name="angka2"
+        type="number"
+        step="any"
+        placeholder="Angka kedua">
+
+        <select name="operasi">
+
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="pangkat">Pangkat</option>
+            <option value="akar">Akar</option>
+            <option value="modulo">Modulo</option>
+
+        </select>
+
+        <button>
+            Hitung
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- ========================= -->
+    <!-- LOGIKA -->
+    <!-- ========================= -->
+
+    <form method="POST">
+
+        <input
+        type="hidden"
+        name="kategori"
+        value="logika">
+
+        <h2>Logika</h2>
+
+        <select name="a">
+
+            <option>True</option>
+            <option>False</option>
+
+        </select>
+
+        <select name="b">
+
+            <option>True</option>
+            <option>False</option>
+
+        </select>
+
+        <select name="logika">
+
+            <option>AND</option>
+            <option>OR</option>
+            <option>NOT</option>
+
+        </select>
+
+        <button>
+            Proses
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- ========================= -->
+    <!-- TRANSFORMASI -->
+    <!-- ========================= -->
+
+    <form method="POST" action="#hasil">
+
+        <input
+        type="hidden"
+        name="kategori"
+        value="transformasi">
+
+        <h2>Transformasi Bilangan</h2>
+
+        <input
+        type="number"
+        name="angka"
+        placeholder="Bilangan">
+
+        <button>
+            Konversi
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- HASIL -->
+
+    <div class="hasil-box">
+
+        <h2 id="hasil">Hasil:</h2>
+
+        <p>{{ hasil }}</p>
+
+    </div>
+
+    <!-- RIWAYAT -->
+
+    <h2>Riwayat:</h2>
+
+    {% for x in riwayat %}
+
+        <p>{{ x }}</p>
+
+    {% endfor %}
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script
+src="{{ url_for('static', filename='script.js') }}">
+</script>
+<script>
+
+window.onload = function(){
+
+if(window.location.hash == "#hasil"){
+
+
+}
+
+}
+
+</script>
+</body>
+</html>
