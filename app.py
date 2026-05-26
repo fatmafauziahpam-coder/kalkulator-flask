@@ -289,7 +289,9 @@ Reamur : {reamur}
 
             conn.commit()
 
-    except:
+    except Exception as e:
+
+        hasil = str(e)
 
         hasil = "Input tidak valid"
 
