@@ -6,14 +6,17 @@
     <meta charset="UTF-8">
 
     <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0">
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <title>Kalkulator Canggih</title>
+    <title>
+        Kalkulator Flask
+    </title>
 
     <link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+        rel="stylesheet"
+        href="{{ url_for('static',
+        filename='style.css') }}">
 
 </head>
 
@@ -21,61 +24,72 @@
 
 <div class="container">
 
-    <!-- JAM -->
-    <div id="jam"></div>
+    <h1>
+        Kalkulator Flask
+    </h1>
 
+    <!-- ===================== -->
     <!-- DARK MODE -->
-    <button
-    type="button"
-    onclick="gantiMode()">
+    <!-- ===================== -->
 
-    Dark Mode
-
+    <button onclick="gantiMode()">
+        Dark Mode
     </button>
 
-    <h1>Kalkulator Canggih</h1>
-
-    <!-- ========================= -->
+    <!-- ===================== -->
     <!-- ARITMATIKA -->
-    <!-- ========================= -->
+    <!-- ===================== -->
 
-    <form
-    method="POST"
-    onsubmit="return validasi()">
+    <form method="POST">
 
         <input
-        type="hidden"
-        name="kategori"
-        value="aritmatika">
+            type="hidden"
+            name="kategori"
+            value="aritmatika">
 
-        <h2>Aritmatika</h2>
-
-        <input
-        id="angka1"
-        name="angka1"
-        type="number"
-        step="any"
-        placeholder="Angka pertama">
+        <h2>
+            Aritmatika
+        </h2>
 
         <input
-        name="angka2"
-        type="number"
-        step="any"
-        placeholder="Angka kedua">
+            type="number"
+            step="any"
+            name="angka1"
+            placeholder="Angka pertama"
+            required>
+
+        <input
+            type="number"
+            step="any"
+            name="angka2"
+            placeholder="Angka kedua"
+            required>
 
         <select name="operasi">
 
             <option value="+">+</option>
+
             <option value="-">-</option>
+
             <option value="*">*</option>
+
             <option value="/">/</option>
-            <option value="pangkat">Pangkat</option>
-            <option value="akar">Akar</option>
-            <option value="modulo">Modulo</option>
-            <option value="pangkat">Pangkat</option>
-            <option value="modulus">Modulus</option>
-            <option value="floor">Floor Division</option>
-            <option value="akar">Akar</option>
+
+            <option value="pangkat">
+                Pangkat
+            </option>
+
+            <option value="akar">
+                Akar
+            </option>
+
+            <option value="modulus">
+                Modulus
+            </option>
+
+            <option value="floor">
+                Floor Division
+            </option>
 
         </select>
 
@@ -87,22 +101,25 @@
 
     <hr>
 
-    <!-- ========================= -->
+    <!-- ===================== -->
     <!-- LOGIKA -->
-    <!-- ========================= -->
+    <!-- ===================== -->
 
     <form method="POST">
 
         <input
-        type="hidden"
-        name="kategori"
-        value="logika">
+            type="hidden"
+            name="kategori"
+            value="logika">
 
-        <h2>Logika</h2>
+        <h2>
+            Logika
+        </h2>
 
         <select name="a">
 
             <option>True</option>
+
             <option>False</option>
 
         </select>
@@ -110,6 +127,7 @@
         <select name="b">
 
             <option>True</option>
+
             <option>False</option>
 
         </select>
@@ -117,8 +135,16 @@
         <select name="logika">
 
             <option>AND</option>
+
             <option>OR</option>
+
             <option>NOT</option>
+
+            <option>XOR</option>
+
+            <option>NAND</option>
+
+            <option>NOR</option>
 
         </select>
 
@@ -130,23 +156,25 @@
 
     <hr>
 
-    <!-- ========================= -->
+    <!-- ===================== -->
     <!-- TRANSFORMASI -->
-    <!-- ========================= -->
+    <!-- ===================== -->
 
-    <form method="POST" action="#hasil">
-
-        <input
-        type="hidden"
-        name="kategori"
-        value="transformasi">
-
-        <h2>Transformasi Bilangan</h2>
+    <form method="POST">
 
         <input
-        type="number"
-        name="angka"
-        placeholder="Bilangan">
+            type="hidden"
+            name="kategori"
+            value="transformasi">
+
+        <h2>
+            Transformasi Bilangan
+        </h2>
+
+        <input
+            type="number"
+            name="angka"
+            placeholder="Bilangan">
 
         <button>
             Konversi
@@ -156,44 +184,160 @@
 
     <hr>
 
+    <!-- ===================== -->
+    <!-- SUHU -->
+    <!-- ===================== -->
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="kategori"
+            value="suhu">
+
+        <h2>
+            Konversi Suhu
+        </h2>
+
+        <input
+            type="number"
+            step="any"
+            name="celcius"
+            placeholder="Celcius">
+
+        <button>
+            Konversi
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- ===================== -->
+    <!-- MATA UANG -->
+    <!-- ===================== -->
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="kategori"
+            value="matauang">
+
+        <h2>
+            Konversi Mata Uang
+        </h2>
+
+        <input
+            type="number"
+            step="any"
+            name="rupiah"
+            placeholder="Rupiah">
+
+        <button>
+            Konversi
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- ===================== -->
+    <!-- FAKTORIAL -->
+    <!-- ===================== -->
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="kategori"
+            value="faktorial">
+
+        <h2>
+            Faktorial
+        </h2>
+
+        <input
+            type="number"
+            name="angka"
+            placeholder="Masukkan angka">
+
+        <button>
+            Hitung
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- ===================== -->
+    <!-- FIBONACCI -->
+    <!-- ===================== -->
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="kategori"
+            value="fibonacci">
+
+        <h2>
+            Fibonacci
+        </h2>
+
+        <input
+            type="number"
+            name="angka"
+            placeholder="Jumlah deret">
+
+        <button>
+            Tampilkan
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- ===================== -->
     <!-- HASIL -->
+    <!-- ===================== -->
 
     <div class="hasil-box">
 
-        <h2 id="hasil">Hasil:</h2>
+        <h2 id="hasil">
+            Hasil:
+        </h2>
 
-        <p>{{ hasil }}</p>
+        <p>
+            {{ hasil }}
+        </p>
 
     </div>
 
+    <!-- ===================== -->
     <!-- RIWAYAT -->
+    <!-- ===================== -->
 
-    <h2>Riwayat:</h2>
+    <div class="riwayat-box">
 
-    {% for x in riwayat %}
+        <h2>
+            Riwayat:
+        </h2>
 
-        <p>{{ x }}</p>
+        {% for item in riwayat %}
 
-    {% endfor %}
+            <p>{{ item }}</p>
+
+        {% endfor %}
+
+    </div>
 
 </div>
 
-<!-- JAVASCRIPT -->
-
 <script
-src="{{ url_for('static', filename='script.js') }}">
+src="{{ url_for('static',
+filename='script.js') }}">
 </script>
-<script>
 
-window.onload = function(){
-
-if(window.location.hash == "#hasil"){
-
-
-}
-
-}
-
-</script>
 </body>
 </html>
