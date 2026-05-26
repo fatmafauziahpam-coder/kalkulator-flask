@@ -51,6 +51,23 @@ def home():
 
                 elif operasi == "akar":
 
+                 if angka1 < 0:
+        hasil = "Error: akar negatif"
+
+    else:
+        hasil = angka1 ** 0.5
+
+
+elif operasi == "modulus":
+
+    hasil = angka1 % angka2
+
+
+elif operasi == "floor":
+
+    hasil = angka1 // angka2
+
+
                     if angka1 < 0:
                         hasil = "Error: akar negatif"
 
