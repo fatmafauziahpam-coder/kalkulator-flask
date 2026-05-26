@@ -4,9 +4,9 @@ import math
 
 app = Flask(__name__)
 
-# =========================
+# ======================
 # DATABASE
-# =========================
+# ======================
 
 conn = sqlite3.connect(
     "database.db",
@@ -24,15 +24,11 @@ CREATE TABLE IF NOT EXISTS riwayat(
 
 conn.commit()
 
-# =========================
-# RIWAYAT
-# =========================
-
 riwayat = []
 
-# =========================
-# HALAMAN UTAMA
-# =========================
+# ======================
+# HOME
+# ======================
 
 @app.route("/", methods=["GET", "POST"])
 def home():
@@ -45,9 +41,9 @@ def home():
 
             kategori = request.form["kategori"]
 
-            # =========================
+            # ======================
             # ARITMATIKA
-            # =========================
+            # ======================
 
             if kategori == "aritmatika":
 
@@ -62,100 +58,90 @@ def home():
                 operasi = request.form["operasi"]
 
                 if operasi == "+":
-
                     hasil = angka1 + angka2
 
                 elif operasi == "-":
-
                     hasil = angka1 - angka2
 
                 elif operasi == "*":
-
                     hasil = angka1 * angka2
 
                 elif operasi == "/":
 
                     if angka2 == 0:
-
                         hasil = (
                             "Error: tidak bisa dibagi 0"
                         )
 
                     else:
-
                         hasil = angka1 / angka2
 
                 elif operasi == "pangkat":
-
                     hasil = angka1 ** angka2
 
                 elif operasi == "akar":
 
                     if angka1 < 0:
-
                         hasil = (
                             "Error: akar negatif"
                         )
 
                     else:
-
                         hasil = angka1 ** 0.5
 
                 elif operasi == "modulus":
-
                     hasil = angka1 % angka2
 
                 elif operasi == "floor":
-
                     hasil = angka1 // angka2
 
                 riwayat.append(
                     f"Aritmatika: {hasil}"
                 )
 
-            # =========================
+            # ======================
             # LOGIKA
-            # =========================
+            # ======================
 
             elif kategori == "logika":
 
-                a = request.form["a"] == "True"
+                a = (
+                    request.form["a"]
+                    == "True"
+                )
 
-                b = request.form["b"] == "True"
+                b = (
+                    request.form["b"]
+                    == "True"
+                )
 
-                logika = request.form["logika"]
+                operasi = request.form["logika"]
 
-                if logika == "AND":
-
+                if operasi == "AND":
                     hasil = a and b
 
-                elif logika == "OR":
-
+                elif operasi == "OR":
                     hasil = a or b
 
-                elif logika == "NOT":
-
+                elif operasi == "NOT":
                     hasil = not a
 
-                elif logika == "XOR":
-
+                elif operasi == "XOR":
                     hasil = a ^ b
 
-                elif logika == "NAND":
-
+                elif operasi == "NAND":
                     hasil = not (a and b)
 
-                elif logika == "NOR":
-
+                elif operasi == "NOR":
                     hasil = not (a or b)
 
                 riwayat.append(
                     f"Logika: {hasil}"
                 )
 
-            # =========================
-            # TRANSFORMASI BILANGAN
-            # =========================
+            # ======================
+            # TRANSFORMASI
+            # ======================
 
             elif kategori == "transformasi":
 
@@ -163,27 +149,21 @@ def home():
                     request.form["angka"]
                 )
 
-                biner = bin(angka)
-
-                oktal = oct(angka)
-
-                heksa = hex(angka)
-
                 hasil = f"""
-Biner : {biner}
+Biner : {bin(angka)}
 
-Oktal : {oktal}
+Oktal : {oct(angka)}
 
-Hexa : {heksa}
+Hexa : {hex(angka)}
 """
 
                 riwayat.append(
-                    f"Konversi {angka}"
+                    f"Transformasi {angka}"
                 )
 
-            # =========================
-            # KONVERSI SUHU
-            # =========================
+            # ======================
+            # SUHU
+            # ======================
 
             elif kategori == "suhu":
 
@@ -208,12 +188,96 @@ Reamur : {reamur}
 """
 
                 riwayat.append(
-                    f"Konversi Suhu {c}"
+                    f"Suhu {c}"
                 )
 
-            # =========================
-            # SIMPAN DATABASE
-            # =========================
+            # ======================
+            # MATA UANG
+            # ======================
+
+            elif kategori == "matauang":
+
+                rupiah = float(
+                    request.form["rupiah"]
+                )
+
+                tujuan = request.form["tujuan"]
+
+                if tujuan == "usd":
+                    hasil = (
+                        f"USD : {rupiah / 16000}"
+                    )
+
+                elif tujuan == "eur":
+                    hasil = (
+                        f"EUR : {rupiah / 17000}"
+                    )
+
+                elif tujuan == "sgd":
+                    hasil = (
+                        f"SGD : {rupiah / 12000}"
+                    )
+
+                elif tujuan == "yen":
+                    hasil = (
+                        f"YEN : {rupiah / 110}"
+                    )
+
+                riwayat.append(
+                    f"Mata Uang {rupiah}"
+                )
+
+            # ======================
+            # FAKTORIAL
+            # ======================
+
+            elif kategori == "faktorial":
+
+                angka = int(
+                    request.form["angka"]
+                )
+
+                hasil = math.factorial(
+                    angka
+                )
+
+                riwayat.append(
+                    f"Faktorial {angka}"
+                )
+
+            # ======================
+            # FIBONACCI
+            # ======================
+
+            elif kategori == "fibonacci":
+
+                n = int(
+                    request.form["angka"]
+                )
+
+                a = 0
+                b = 1
+
+                fibo = []
+
+                for i in range(n):
+
+                    fibo.append(a)
+
+                    c = a + b
+
+                    a = b
+                    b = c
+
+                hasil = fibo
+
+                riwayat.append(
+                    f"Fibonacci {n}"
+                )
+
+            # ======================
+            # DATABASE
+            # ======================
 
             cursor.execute(
                 """
@@ -235,9 +299,9 @@ Reamur : {reamur}
         riwayat=riwayat
     )
 
-# =========================
-# MENJALANKAN FLASK
-# =========================
+# ======================
+# RUN FLASK
+# ======================
 
 if __name__ == "__main__":
 
